@@ -1,0 +1,53 @@
+# Risk Management Configuration
+
+risk_management:
+  # Global limits
+  max_total_exposure: 10000.0  # Maximum total exposure across all bookmakers
+  max_bet_per_bookmaker: 1000.0  # Maximum bet per bookmaker
+  max_daily_volume: 100000.0  # Maximum daily betting volume
+  
+  # Profit requirements
+  min_profit_margin: 0.02  # Minimum profit margin (2%)
+  min_absolute_profit: 10.0  # Minimum absolute profit in currency units
+  
+  # Odds validation
+  max_odds_deviation: 0.1  # Maximum odds deviation (10%)
+  min_odds: 1.01  # Minimum acceptable odds
+  max_odds: 100.0  # Maximum acceptable odds
+  
+  # Account management
+  account_balance_buffer: 0.1  # Account balance buffer (10%)
+  min_account_balance: 100.0  # Minimum account balance
+  
+  # Betting limits
+  max_concurrent_bets: 10  # Maximum concurrent bets
+  max_bets_per_minute: 20  # Maximum bets per minute
+  max_bets_per_hour: 200  # Maximum bets per hour
+  
+  # Market restrictions
+  excluded_markets: []  # Markets to exclude from arbitrage detection
+  excluded_sports: []  # Sports to exclude from arbitrage detection
+  excluded_bookmakers: []  # Bookmakers to exclude from arbitrage detection
+  
+  # Time-based restrictions
+  trading_hours_start: "00:00"  # Trading hours start (HH:MM)
+  trading_hours_end: "23:59"  # Trading hours end (HH:MM)
+  trading_days:  # Days of the week when trading is allowed
+    - "monday"
+    - "tuesday"
+    - "wednesday"
+    - "thursday"
+    - "friday"
+    - "saturday"
+    - "sunday"
+  
+  # Alert thresholds
+  alert_on_balance_low: true  # Alert when account balance is low
+  alert_on_exposure_high: true  # Alert when exposure is high
+  alert_on_failed_bet: true  # Alert on failed bet placement
+  alert_on_odds_anomaly: true  # Alert on odds anomalies
+  
+  # Risk monitoring
+  exposure_check_interval: 1.0  # Exposure check interval in seconds
+  balance_check_interval: 30.0  # Balance check interval in seconds
+  anomaly_detection_window: 100  # Window for anomaly detection

@@ -1,0 +1,101 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Arbitrage Agent Dashboard",
+    "tags": ["arbitrage", "betting", "monitoring"],
+    "style": "dark",
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "System Health",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "up{job=\"arbitrage-agent\"}",
+            "legendFormat": "Agent Status"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "green", "value": 1}
+              ]
+            }
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Active Opportunities",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "arbitrage_active_opportunities",
+            "legendFormat": "Active Opportunities"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Total Profit",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "arbitrage_total_profit",
+            "legendFormat": "Total Profit"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Opportunities Detected",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(arbitrage_opportunities_detected_total[5m])",
+            "legendFormat": "Opportunities/min"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "Bets Placed by Status",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "sum by (status) (arbitrage_bets_placed_total)",
+            "legendFormat": "{{status}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+      },
+      {
+        "id": 6,
+        "title": "Account Balances",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "arbitrage_account_balance",
+            "legendFormat": "{{bookmaker_id}} ({{currency}})"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}

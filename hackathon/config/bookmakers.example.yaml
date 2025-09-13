@@ -1,0 +1,61 @@
+# Bookmaker Configuration Example
+# Copy this file to bookmakers.yaml and fill in your actual API credentials
+
+bookmakers:
+  bookmaker_a:
+    name: "Bookmaker A"
+    api_url: "https://api.bookmakera.com/v1"
+    api_key: "${BOOKMAKER_A_API_KEY}"  # Set this environment variable
+    rate_limit: 100  # requests per minute
+    min_bet: 1.0
+    max_bet: 10000.0
+    commission: 0.05  # 5% commission
+    timeout: 10.0
+    retry_attempts: 3
+    retry_delay: 1.0
+    auth_type: "bearer"
+    headers:
+      "User-Agent": "ArbitrageAgent/1.0.0"
+      "Accept": "application/json"
+    max_exposure: 5000.0
+    daily_limit: 50000.0
+    supported_markets:
+      - "match_winner"
+      - "over_under"
+      - "both_teams_score"
+      - "handicap"
+    supported_sports:
+      - "football"
+      - "basketball"
+      - "tennis"
+      - "baseball"
+      
+  bookmaker_b:
+    name: "Bookmaker B"
+    api_url: "https://api.bookmakerb.com/api"
+    api_key: "${BOOKMAKER_B_API_KEY}"  # Set this environment variable
+    rate_limit: 50  # requests per minute
+    min_bet: 2.0
+    max_bet: 5000.0
+    commission: 0.03  # 3% commission
+    timeout: 15.0
+    retry_attempts: 3
+    retry_delay: 2.0
+    auth_type: "api_key"
+    headers:
+      "User-Agent": "ArbitrageAgent/1.0.0"
+      "Accept": "application/json"
+      "X-API-Key": "${BOOKMAKER_B_API_KEY}"
+    max_exposure: 3000.0
+    daily_limit: 30000.0
+    supported_markets:
+      - "match_winner"
+      - "over_under"
+      - "both_teams_score"
+      - "handicap"
+      - "correct_score"
+    supported_sports:
+      - "football"
+      - "basketball"
+      - "tennis"
+      - "hockey"
